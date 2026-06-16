@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bykea Style Rides & Delivery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #00b34a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    header .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
+    }
+
+    header nav button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      margin-left: 12px;
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    header nav button.active,
+    header nav button:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 16px auto 24px;
+      padding: 0 12px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #00b34a 0%, #00853a 60%, #00632d 100%);
+      border-radius: 18px;
+      padding: 24px 22px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-text {
+      flex: 1 1 260px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      background: rgba(0, 0, 0, 0.16);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    .hero-actions button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-actions .primary {
+      background: #fff;
+      color: #00632d;
+      font-weight: 600;
+    }
+
+    .hero-actions .secondary {
+      background: rgba(0, 0, 0, 0.08);
+      color: #fff;
+    }
+
+    .hero-map {
+      flex: 1 1 260px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      color: #222;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-map-header h3 {
+      font-size: 0.95rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #00b34a;
+      box-shadow: 0 0 0 6px rgba(0, 179, 74, 0.25);
+      margin-right: 4px;
+    }
+
+    .status-text {
+      display: flex;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #1f7a3b;
+      font-weight: 600;
+    }
+
+    .fake-map {
+      background: radial-gradient(circle at 20% 20%, #e5ffe5, #d1f2ff 40%, #f3f3f3 100%);
+      border-radius: 12px;
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .driver-pin {
+      position: absolute;
+      width: 90px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .driver-name {
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .driver-meta {
+      font-size: 0.7rem;
+      opacity: 0.85;
+    }
+
+    .driver-price {
+      font-size: 0.75rem;
+      color: #00b34a;
+      font-weight: 700;
+    }
+
+    .driver-pin::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #00b34a;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 6px rgba(0, 179, 74, 0.3);
+    }
+
+    .driver-pin.caleb {
+      top: 22px;
+      left: 24px;
+    }
+
+    .driver-pin.john {
+      top: 80px;
+      right: 28px;
+    }
+
+    .driver-pin.ali {
+      bottom: 18px;
+      left: 60px;
+    }
+
+    .driver-pin.dylan {
+      bottom: 28px;
+      right: 70px;
+    }
+
+    .driver-pin.daniel {
+      top: 50%;
+      left: 48%;
+    }
+
+    .fake-user-location {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0067ff;
+      border: 3px solid #fff;
+      bottom: 50%;
+      right: 35%;
+      box-shadow: 0 0 0 6px rgba(0, 103, 255, 0.35);
+    }
+
+    .sections {
+      margin-top: 18px;
+    }
+
+    .section {
+      display: none;
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 16px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      background: #f3f3f3;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 16px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .button-row {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-primary {
+      background: #00b34a;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: #f1f1f1;
+      color: #222;
+    }
+
+    .info-line {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      color: #555;
+    }
+
+    .auth-toggle {
+      display: inline-flex;
+      border-radius: 999px;
+      background: #f1f1f1;
+      padding: 3px;
+      font-size: 0.8rem;
+    }
+
+    .auth-toggle button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .auth-toggle button.active {
+      background: #fff;
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .auth-form-group {
+      margin-bottom: 8px;
+    }
+
+    .auth-form-group input {
+      width: 100%;
+    }
+
+    .auth-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .auth-card {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      font-size: 0.8rem;
+    }
+
+    .auth-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .auth-card p {
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    .tracking-panel {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+
+    .tracking-status {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1f7a3b;
+    }
+
+    .tracking-meta {
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    .fake-timeline {
+      margin-top: 8px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .fake-timeline::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      bottom: 3px;
+      width: 2px;
+      background: linear-gradient(to bottom, #00b34a, #cccccc);
+    }
+
+    .timeline-step {
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 10px;
+    }
+
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid #00b34a;
+      background: #fff;
+    }
+
+    .timeline-step.active::before {
+      background: #00b34a;
+    }
+
+    .pill-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eafcf0;
+      font-size: 0.75rem;
+      margin-right: 4px;
+    }
+
+    .pill-id span {
+      font-weight: 600;
+    }
+
+    .driver-list {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .driver-card {
+      flex: 1 1 150px;
+      border-radius: 10px;
+      background: #fafafa;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      border: 1px solid #eee;
+    }
+
+    .driver-card h4 {
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .driver-card small {
+      color: #666;
+    }
+
+    .driver-card .price {
+      margin-top: 4px;
+      color: #00b34a;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      background: #222;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease-out;
+      z-index: 30;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .auth-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Bykea Style</div>
+    <nav>
+      <button class="nav-btn active" data-target="home">Home</button>
+      <button class="nav-btn" data-target="rides">Book Ride</button>
+      <button class="nav-btn" data-target="parcel">Send Parcel</button>
+      <button class="nav-btn" data-target="auth">Account</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home-hero">
+      <div class="hero-text">
+        <h1>Ride, Deliver, Relax.</h1>
+        <p>Instant motorbike rides and on-demand parcel delivery in Lahore with real-time driver tracking and upfront prices.</p>
+        <div class="hero-badges">
+          <div class="hero-badge">Lowest fares in town</div>
+          <div class="hero-badge">Live driver location</div>
+          <div class="hero-badge">Cash & cashless options</div>
+        </div>
+        <div class="hero-actions">
+          <button class="primary" onclick="openSection('rides')">Book a Ride</button>
+          <button class="secondary" onclick="openSection('parcel')">Send a Parcel</button>
+        </div>
+      </div>
+      <div class="hero-map">
+        <div class="hero-map-header">
+          <h3>Lahore – Drivers near you</h3>
+          <div class="status-text">
+            <span class="status-dot"></span> Live · 5 online
+          </div>
+        </div>
+        <div class="fake-map" id="fake-map">
+          <div class="driver-pin caleb">
+            <div class="driver-name">Caleb</div>
+            <div class="driver-meta">Bike · 3 min</div>
+            <div class="driver-price">Rs 120</div>
+          </div>
+          <div class="driver-pin john">
+            <div class="driver-name">John</div>
+            <div class="driver-meta">Car · 6 min</div>
+            <div class="driver-price">Rs 260</div>
+          </div>
+          <div class="driver-pin ali">
+            <div class="driver-name">Ali</div>
+            <div class="driver-meta">Bike · 2 min</div>
+            <div class="driver-price">Rs 95</div>
+          </div>
+          <div class="driver-pin dylan">
+            <div class="driver-name">Dylan</div>
+            <div class="driver-meta">Bike · 4 min</div>
+            <div class="driver-price">Rs 150</div>
+          </div>
+          <div class="driver-pin daniel">
+            <div class="driver-name">Daniel</div>
+            <div class="driver-meta">Rickshaw · 5 min</div>
+            <div class="driver-price">Rs 180</div>
+          </div>
+          <div class="fake-user-location" title="You"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sections">
+      <section class="section active" id="section-home">
+        <div class="section-header">
+          <h2>Everything in one super app</h2>
+          <span class="pill">Inspired by Bykea style experience</span>
+        </div>
+        <p style="font-size:0.9rem; margin-bottom:8px;">
+          Move people and parcels across the city. One tap to request a bike, another to send a package with live tracking and verified riders.
+        </p>
+        <div class="driver-list">
+          <div class="driver-card">
+            <h4>Ride now</h4>
+            <small>Motorbike, rickshaw and car rides inside Lahore.</small>
+            <div class="price">From Rs 95</div>
+          </div>
+          <div class="driver-card">
+            <h4>Parcel delivery</h4>
+            <small>Send documents, food and small parcels instantly.</small>
+            <div class="price">From Rs 120</div>
+          </div>
+          <div class="driver-card">
+            <h4>On your way</h4>
+            <small>Fake but realistic tracking status for demos.</small>
+            <div class="price">Live status included</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-rides">
+        <div class="section-header">
+          <h2>Book a Ride</h2>
+          <span class="pill">Lahore · Real-time price estimate</span>
+        </div>
+        <form id="ride-form">
+          <div class="full-width">
+            <label for="ride-name">Passenger name</label>
+            <input type="text" id="ride-name" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="ride-pickup">Pickup</label>
+            <input type="text" id="ride-pickup" placeholder="e.g. Model Town, Lahore" required />
+          </div>
+          <div>
+            <label for="ride-dropoff">Dropoff</label>
+            <input type="text" id="ride-dropoff" placeholder="e.g. DHA Phase 5" required />
+          </div>
+          <div>
+            <label for="ride-type">Vehicle</label>
+            <select id="ride-type">
+              <option value="bike">Bike (Cheapest)</option>
+              <option value="rickshaw">Rickshaw</option>
+              <option value="car">Car</option>
+            </select>
+          </div>
+          <div>
+            <label for="ride-distance">Approx distance (km)</label>
+            <input type="number" id="ride-distance" min="1" max="40" value="5" />
+          </div>
+          <div class="full-width button-row">
+            <button type="button" class="btn btn-secondary" onclick="estimateRide()">Get Price</button>
+            <button type="submit" class="btn btn-primary">Confirm & Find Driver</button>
+          </div>
+        </form>
+        <div class="info-line" id="ride-price-info">Enter details to see an estimated fare.</div>
+
+        <div class="tracking-panel" id="ride-tracking-panel" class="hidden">
+          <div><strong>Ride verification</strong> – your driver is on the way.</div>
+          <div class="tracking-status" id="ride-status-text"></div>
+          <div class="tracking-meta" id="ride-meta"></div>
+          <div class="fake-timeline">
+            <div class="timeline-step" id="ride-step-1">Request created</div>
+            <div class="timeline-step" id="ride-step-2">Driver assigned</div>
+            <div class="timeline-step" id="ride-step-3">Driver near pickup</div>
+            <div class="timeline-step" id="ride-step-4">Ride in progress</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-parcel">
+        <div class="section-header">
+          <h2>Send a Parcel</h2>
+          <span class="pill">Documents, gifts, food and more</span>
+        </div>
+        <form id="parcel-form">
+          <div>
+            <label for="sender-name">Sender name</label>
+            <input type="text" id="sender-name" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="receiver-name">Receiver name</label>
+            <input type="text" id="receiver-name" placeholder="Receiver name" required />
+          </div>
+          <div>
+            <label for="parcel-pickup">Pickup address</label>
+            <input type="text" id="parcel-pickup" placeholder="e.g. Johar Town, Lahore" required />
+          </div>
+          <div>
+            <label for="parcel-dropoff">Dropoff address</label>
+            <input type="text" id="parcel-dropoff" placeholder="e.g. Gulberg III" required />
+          </div>
+          <div>
+            <label for="parcel-size">Parcel size</label>
+            <select id="parcel-size">
+              <option value="small">Small (up to 1kg)</option>
+              <option value="medium">Medium (1–5kg)</option>
+              <option value="large">Large (5–10kg)</option>
+            </select>
+          </div>
+          <div>
+            <label for="parcel-distance">Approx distance (km)</label>
+            <input type="number" id="parcel-distance" min="1" max="40" value="5" />
+          </div>
+          <div class="full-width button-row">
+            <button type="button" class="btn btn-secondary" onclick="estimateParcel()">Get Delivery Price</button>
+            <button type="submit" class="btn btn-primary">Confirm & Assign Rider</button>
+          </div>
+        </form>
+        <div class="info-line" id="parcel-price-info">Enter parcel details to see delivery charges.</div>
+
+        <div class="tracking-panel" id="parcel-tracking-panel" class="hidden">
+          <div><strong>Delivery verification</strong> – your parcel is on the way.</div>
+          <div class="tracking-status" id="parcel-status-text"></div>
+          <div class="tracking-meta" id="parcel-meta"></div>
+          <div class="fake-timeline">
+            <div class="timeline-step" id="parcel-step-1">Pickup created</div>
+            <div class="timeline-step" id="parcel-step-2">Rider on the way</div>
+            <div class="timeline-step" id="parcel-step-3">Parcel picked</div>
+            <div class="timeline-step" id="parcel-step-4">Out for delivery</div>
+          </div>
+        </div>
+
+        <div class="driver-list">
+          <div class="driver-card">
+            <h4>Caleb</h4>
+            <small>ID: BK-001 • Bike • 4.9★</small>
+            <div class="price">Base: Rs 120</div>
+          </div>
+          <div class="driver-card">
+            <h4>John</h4>
+            <small>ID: BK-002 • Car • 4.8★</small>
+            <div class="price">Base: Rs 260</div>
+          </div>
+          <div class="driver-card">
+            <h4>Ali</h4>
+            <small>ID: BK-003 • Bike • 4.7★</small>
+            <div class="price">Base: Rs 95</div>
+          </div>
+          <div class="driver-card">
+            <h4>Dylan</h4>
+            <small>ID: BK-004 • Bike • 5.0★</small>
+            <div class="price">Base: Rs 150</div>
+          </div>
+          <div class="driver-card">
+            <h4>Daniel</h4>
+            <small>ID: BK-005 • Rickshaw • 4.6★</small>
+            <div class="price">Base: Rs 180</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-auth">
+        <div class="section-header">
+          <h2>Your Account</h2>
+          <div class="auth-toggle">
+            <button id="btn-login" class="active" type="button">Login</button>
+            <button id="btn-signup" type="button">Sign up</button>
+          </div>
+        </div>
+
+        <div class="auth-layout">
+          <div>
+            <form id="login-form">
+              <div class="auth-form-group">
+                <label for="login-phone">Phone number</label>
+                <input type="tel" id="login-phone" placeholder="03XX-XXXXXXX" required />
+              </div>
+              <div class="auth-form-group">
+                <label for="login-password">Password / PIN</label>
+                <input type="password" id="login-password" placeholder="••••••" required />
+              </div>
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="button" class="btn btn-secondary" onclick="fakeOtp()">Send fake OTP</button>
+              </div>
+              <div class="info-line" id="auth-info">Use any phone and password – this is a demo verification.</div>
+            </form>
+
+            <form id="signup-form" class="hidden">
+              <div class="auth-form-group">
+                <label for="signup-name">Full name</label>
+                <input type="text" id="signup-name" placeholder="Your full name" required />
+              </div>
+              <div class="auth-form-group">
+                <label for="signup-phone">Phone number</label>
+                <input type="tel" id="signup-phone" placeholder="03XX-XXXXXXX" required />
+              </div>
+              <div class="auth-form-group">
+                <label for="signup-password">Create PIN</label>
+                <input type="password" id="signup-password" placeholder="••••••" required />
+              </div>
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary">Create account</button>
+              </div>
+              <div class="info-line">No real account is created – this is a fake but realistic signup flow.</div>
+            </form>
+          </div>
+
+          <div class="auth-card" id="profile-card">
+            <h3>Profile preview</h3>
+            <p id="profile-details">Login or sign up to see your demo profile here.</p>
+            <div style="margin-top:8px;">
+              <div class="pill-id"><span>ID</span> BK-USER-001</div>
+              <div class="pill-id"><span>Status</span> Verified ✅</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const sections = {
+      home: document.getElementById("section-home"),
+      rides: document.getElementById("section-rides"),
+      parcel: document.getElementById("section-parcel"),
+      auth: document.getElementById("section-auth")
+    };
+
+    function openSection(key) {
+      navButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === key);
+      });
+      Object.entries(sections).forEach(([k, s]) => {
+        s.classList.toggle("active", k === key);
+      });
+      if (key !== "home") {
+        document.getElementById("home-hero").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => openSection(btn.dataset.target));
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function estimateRide() {
+      const type = document.getElementById("ride-type").value;
+      const distance = parseFloat(document.getElementById("ride-distance").value || "1");
+      let base = 0, perKm = 0;
+
+      if (type === "bike") { base = 80; perKm = 15; }
+      else if (type === "rickshaw") { base = 120; perKm = 20; }
+      else { base = 180; perKm = 25; }
+
+      const price = Math.round(base + perKm * distance);
+      const text = `Estimated ${type} fare for ${distance} km is around Rs ${price}.`;
+      document.getElementById("ride-price-info").textContent = text;
+      showToast("Ride price estimated");
+    }
+
+    function estimateParcel() {
+      const size = document.getElementById("parcel-size").value;
+      const distance = parseFloat(document.getElementById("parcel-distance").value || "1");
+      let base = 0, perKm = 0;
+
+      if (size === "small") { base = 120; perKm = 18; }
+      else if (size === "medium") { base = 150; perKm = 22; }
+      else { base = 180; perKm = 26; }
+
+      const price = Math.round(base + perKm * distance);
+      const text = `Estimated delivery price for a ${size} parcel over ${distance} km is around Rs ${price}.`;
+      document.getElementById("parcel-price-info").textContent = text;
+      showToast("Parcel price estimated");
+    }
+
+    function clearTimeline(prefix) {
+      for (let i = 1; i <= 4; i++) {
+        const step = document.getElementById(`${prefix}-step-${i}`);
+        if (step) step.classList.remove("active");
+      }
+    }
+
+    function animateTimeline(prefix) {
+      clearTimeline(prefix);
+      let step = 1;
+      const maxStep = 4;
+      const interval = setInterval(() => {
+        const el = document.getElementById(`${prefix}-step-${step}`);
+        if (el) el.classList.add("active");
+        step++;
+        if (step > maxStep) clearInterval(interval);
+      }, 1200);
+    }
+
+    function randomDriver() {
+      const drivers = [
+        { name: "Caleb", id: "BK-001", eta: 3 },
+        { name: "John", id: "BK-002", eta: 6 },
+        { name: "Ali", id: "BK-003", eta: 2 },
+        { name: "Dylan", id: "BK-004", eta: 4 },
+        { name: "Daniel", id: "BK-005", eta: 5 }
+      ];
+      return drivers[Math.floor(Math.random() * drivers.length)];
+    }
+
+    document.getElementById("ride-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("ride-name").value || "Guest";
+      const pickup = document.getElementById("ride-pickup").value;
+      const dropoff = document.getElementById("ride-dropoff").value;
+      const type = document.getElementById("ride-type").value;
+
+      const driver = randomDriver();
+      const statusText = `Hi ${name}, ${driver.name} (ID ${driver.id}) is on the way to pick you up.`;
+      const meta = `Pickup: ${pickup} → Dropoff: ${dropoff}. Vehicle: ${type.toUpperCase()}. ETA: ${driver.eta} min.`;
+
+      const panel = document.getElementById("ride-tracking-panel");
+      document.getElementById("ride-status-text").textContent = statusText;
+      document.getElementById("ride-meta").textContent = meta;
+      panel.classList.remove("hidden");
+      animateTimeline("ride");
+      showToast("Fake verification: driver assigned and on the way");
+    });
+
+    document.getElementById("parcel-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const sender = document.getElementById("sender-name").value || "Sender";
+      const receiver = document.getElementById("receiver-name").value || "Receiver";
+      const pickup = document.getElementById("parcel-pickup").value;
+      const dropoff = document.getElementById("parcel-dropoff").value;
+
+      const driver = randomDriver();
+      const statusText = `Hi ${sender}, ${driver.name} (ID ${driver.id}) has accepted your parcel.`;
+      const meta = `Pickup: ${pickup} → Dropoff: ${dropoff}. Receiver: ${receiver}. ETA to pickup: ${driver.eta} min.`;
+
+      const panel = document.getElementById("parcel-tracking-panel");
+      document.getElementById("parcel-status-text").textContent = statusText;
+      document.getElementById("parcel-meta").textContent = meta;
+      panel.classList.remove("hidden");
+      animateTimeline("parcel");
+      showToast("Fake verification: delivery is on your way");
+    });
+
+    const btnLogin = document.getElementById("btn-login");
+    const btnSignup = document.getElementById("btn-signup");
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+    const profileDetails = document.getElementById("profile-details");
+
+    btnLogin.addEventListener("click", () => {
+      btnLogin.classList.add("active");
+      btnSignup.classList.remove("active");
+      loginForm.classList.remove("hidden");
+      signupForm.classList.add("hidden");
+    });
+
+    btnSignup.addEventListener("click", () => {
+      btnSignup.classList.add("active");
+      btnLogin.classList.remove("active");
+      signupForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+    });
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const phone = document.getElementById("login-phone").value;
+      profileDetails.textContent = `Logged in as ${phone}. Fake verification complete – your account looks verified here.`;
+      showToast("Logged in (demo)");
+    });
+
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("signup-name").value;
+      const phone = document.getElementById("signup-phone").value;
+      profileDetails.textContent = `${name} (${phone}) – demo account created and auto-verified.`;
+      showToast("Signup successful (demo)");
+    });
+
+    function fakeOtp() {
+      const code = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("auth-info").textContent =
+        `Fake OTP sent: ${code}. Use any 4–6 digit PIN – this is only a front-end demo.`;
+      showToast("Fake OTP generated");
+    }
+  </script>
+</body>
+</html>
